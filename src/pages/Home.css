@@ -122,17 +122,16 @@
 
 .hero-visual {
     position: relative;
-    height: 520px;
+    height: 580px;
 }
 
-.hero-moon {
+.hero-emblem {
     position: absolute;
-    top: -40px;
-    right: -10px;
-    width: 400px;
-    height: 400px;
-    color: var(--gold);
-    opacity: 0.9;
+    top: 10px;
+    right: 0;
+    width: 440px;
+    height: 440px;
+    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.5));
 }
 
 .hero-covers {
@@ -142,27 +141,27 @@
 
 .hero-cover {
     position: absolute;
-    width: 200px;
+    width: 150px;
     aspect-ratio: 234 / 360;
     object-fit: cover;
     border-radius: 6px;
     box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
 }
 
-.hero-cover.c0 { left: 14%; top: 210px; transform: rotate(-8deg); z-index: 3; }
-.hero-cover.c1 { left: 38%; top: 180px; transform: rotate(3deg); z-index: 2; }
+.hero-cover.c0 { left: 16%; top: 300px; transform: rotate(-9deg); z-index: 3; }
+.hero-cover.c1 { left: 34%; top: 330px; transform: rotate(4deg); z-index: 2; }
 .hero-cover.c2 { left: 60%; top: 240px; transform: rotate(10deg); z-index: 1; }
 
 .hero-tategaki {
     position: absolute;
     left: 0;
+    color: var(--rose);
     top: 40px;
     writing-mode: vertical-rl;
     font-family: var(--font-display);
     font-size: 1.4rem;
     font-weight: 600;
     letter-spacing: 0.35em;
-    color: var(--ink-faint);
 }
 
 @media (max-width: 960px) {
@@ -171,22 +170,21 @@
     }
 
     .hero-visual {
-        height: 380px;
+        height: 460px;
     }
 
-    .hero-moon {
-        width: 300px;
-        height: 300px;
+    .hero-emblem {
+        width: 320px;
+        height: 320px;
         right: 0;
     }
 
     .hero-cover {
-        width: 150px;
+        width: 130px;
     }
 
-    .hero-cover.c0 { top: 110px; }
-    .hero-cover.c1 { top: 90px; }
-    .hero-cover.c2 { top: 130px; }
+    .hero-cover.c0 { left: 6%; top: 200px; }
+    .hero-cover.c1 { left: 24%; top: 230px; }
 }
 
 @media (max-width: 560px) {
@@ -199,21 +197,20 @@
     }
 
     .hero-visual {
-        height: 300px;
+        height: 340px;
     }
 
-    .hero-moon {
-        width: 230px;
-        height: 230px;
+    .hero-emblem {
+        width: 250px;
+        height: 250px;
     }
 
     .hero-cover {
-        width: 116px;
+        width: 100px;
     }
 
-    .hero-cover.c0 { left: 12%; top: 90px; }
-    .hero-cover.c1 { left: 38%; top: 70px; }
-    .hero-cover.c2 { left: 62%; top: 104px; }
+    .hero-cover.c0 { left: 14%; top: 150px; }
+    .hero-cover.c1 { left: 36%; top: 168px; }
 
     .hero-tategaki {
         font-size: 1.1rem;

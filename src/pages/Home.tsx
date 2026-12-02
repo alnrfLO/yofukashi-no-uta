@@ -65,9 +65,9 @@ export default function Home() {
           </div>
 
           <div className="hero-visual" aria-hidden="true">
-            <Logo size={420} className="hero-moon" />
+            <Logo size={440} className="hero-emblem" />
             <div className="hero-covers">
-              {tomes.slice(0, 3).map((t, i) => (
+              {tomes.slice(0, 2).map((t, i) => (
                 <img key={t.numero} src={t.image} alt="" className={`hero-cover c${i}`} />
               ))}
             </div>

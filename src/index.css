@@ -1,23 +1,23 @@
 :root {
-    --bg-0: #05070d;
-    --bg-1: #0a0e1a;
-    --bg-2: #10172a;
-    --bg-3: #172036;
+    --bg-0: #0a0618;
+    --bg-1: #110a28;
+    --bg-2: #1b103d;
+    --bg-3: #26154f;
 
-    --ink: #eef1f7;
-    --ink-dim: rgba(238, 241, 247, 0.74);
-    --ink-faint: rgba(238, 241, 247, 0.5);
+    --ink: #f4effc;
+    --ink-dim: rgba(244, 239, 252, 0.76);
+    --ink-faint: rgba(244, 239, 252, 0.52);
 
     --accent: #4fd8c4;
     --accent-strong: #2fbfa9;
     --accent-soft: rgba(79, 216, 196, 0.12);
     --accent-border: rgba(79, 216, 196, 0.32);
-    --rose: #e45c8f;
-    --gold: #f3d58a;
+    --rose: #ff6fae;
+    --gold: #fff1d6;
 
     --surface: rgba(255, 255, 255, 0.04);
     --surface-hover: rgba(255, 255, 255, 0.07);
-    --border: rgba(238, 241, 247, 0.1);
+    --border: rgba(244, 239, 252, 0.12);
 
     --radius-sm: 8px;
     --radius-md: 12px;
@@ -48,8 +48,9 @@ html::-webkit-scrollbar {
 
 body {
     background:
-        radial-gradient(900px 520px at 88% -6%, rgba(243, 213, 138, 0.07), transparent 60%),
-        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+        radial-gradient(900px 600px at 85% -10%, rgba(47, 227, 207, 0.16), transparent 60%),
+        radial-gradient(900px 700px at 0% 30%, rgba(255, 95, 168, 0.14), transparent 60%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-0) 100%);
     background-attachment: fixed;
     margin: 0;
     min-height: 100vh;

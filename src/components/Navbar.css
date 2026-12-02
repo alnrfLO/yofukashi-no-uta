@@ -8,7 +8,7 @@
     align-items: center;
     z-index: 50;
     padding: 12px 32px;
-    background: rgba(10, 14, 26, 0.78);
+    background: rgba(17, 10, 40, 0.8);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
@@ -45,7 +45,7 @@
     font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.2em;
-    color: var(--ink-faint);
+    color: var(--rose);
 }
 
 a {
