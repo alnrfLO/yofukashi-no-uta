@@ -10,7 +10,7 @@ import { musiques } from '../src/data/musiques.js'
 const ai = new GoogleGenAI({ apiVersion: 'v1beta' })
 
 // Modèles essayés dans l'ordre : si Google en retire un, on passe au suivant
-const MODELES = [process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'].filter(
+const MODELES = [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-2.5-flash'].filter(
     (m): m is string => Boolean(m),
 )
 
@@ -86,9 +86,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 response = await ai.models.generateContent({ model, contents, config: { systemInstruction: consignes } })
                 break
             } catch (err) {
-                // 404 = modèle introuvable : on tente le suivant, sinon on remonte l'erreur
-                if ((err as { status?: number }).status !== 404) throw err
-                console.warn(`Modèle ${model} indisponible, essai du suivant`)
+                // 404 = modèle introuvable, 429/503 = modèle saturé : on tente le suivant
+                const status = (err as { status?: number }).status
+                if (status !== 404 && status !== 429 && status !== 503) throw err
+                console.warn(`Modèle ${model} indisponible (${status}), essai du suivant`)
             }
         }
         if (!response) {
