@@ -7,7 +7,7 @@ import { lieux } from '../src/data/lieux.js'
 import { musiques } from '../src/data/musiques.js'
 
 // La clé est lue automatiquement dans la variable GEMINI_API_KEY (Vercel)
-const ai = new GoogleGenAI({})
+const ai = new GoogleGenAI({ apiVersion: 'v1beta' })
 
 // Modèles essayés dans l'ordre : si Google en retire un, on passe au suivant
 const MODELES = [process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'].filter(
@@ -29,6 +29,23 @@ Règles :
 
 Données du wiki (JSON) :
 ${donneesWiki}`
+
+let modeleTrouve: string | null = null
+
+async function trouverModeleFlash(): Promise<string> {
+    if (modeleTrouve) return modeleTrouve
+    const noms: string[] = []
+    const pager = await ai.models.list()
+    for await (const m of pager) {
+        if (m.name && m.supportedActions?.includes('generateContent')) noms.push(m.name)
+    }
+    console.warn('Modèles disponibles :', noms.join(', '))
+    const choix = noms.find((n) => n.includes('flash') && !n.includes('lite') && !n.includes('image') && !n.includes('tts'))
+        ?? noms.find((n) => n.includes('flash'))
+    if (!choix) throw new Error('Aucun modèle Gemini Flash disponible')
+    modeleTrouve = choix.replace(/^models\//, '')
+    return modeleTrouve
+}
 
 interface Message {
     role: 'user' | 'model'
@@ -74,7 +91,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 console.warn(`Modèle ${model} indisponible, essai du suivant`)
             }
         }
-        if (!response) throw new Error('Aucun modèle Gemini disponible')
+        if (!response) {
+            // Aucun nom connu ne marche : on demande à Google la liste des modèles dispo
+            const modele = await trouverModeleFlash()
+            response = await ai.models.generateContent({ model: modele, contents, config: { systemInstruction: consignes } })
+        }
 
         const answer = response.text?.trim()
         if (!answer) {
