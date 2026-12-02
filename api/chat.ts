@@ -9,6 +9,11 @@ import { musiques } from '../src/data/musiques.js'
 // La clé est lue automatiquement dans la variable GEMINI_API_KEY (Vercel)
 const ai = new GoogleGenAI({})
 
+// Modèles essayés dans l'ordre : si Google en retire un, on passe au suivant
+const MODELES = [process.env.GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'].filter(
+    (m): m is string => Boolean(m),
+)
+
 const MAX_MESSAGES = 12
 const MAX_LONGUEUR = 1000
 
@@ -57,11 +62,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     try {
-        const response = await ai.models.generateContent({
-            model: 'gemini-flash-latest',
-            contents: messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
-            config: { systemInstruction: consignes },
-        })
+        const contents = messages.map((m) => ({ role: m.role, parts: [{ text: m.text }] }))
+        let response
+        for (const model of MODELES) {
+            try {
+                response = await ai.models.generateContent({ model, contents, config: { systemInstruction: consignes } })
+                break
+            } catch (err) {
+                // 404 = modèle introuvable : on tente le suivant, sinon on remonte l'erreur
+                if ((err as { status?: number }).status !== 404) throw err
+                console.warn(`Modèle ${model} indisponible, essai du suivant`)
+            }
+        }
+        if (!response) throw new Error('Aucun modèle Gemini disponible')
 
         const answer = response.text?.trim()
         if (!answer) {
