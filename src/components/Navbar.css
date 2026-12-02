@@ -24,11 +24,6 @@
     text-decoration: none;
 }
 
-.brand-logo {
-    color: var(--gold);
-    flex-shrink: 0;
-}
-
 .brand-text {
     display: flex;
     flex-direction: column;

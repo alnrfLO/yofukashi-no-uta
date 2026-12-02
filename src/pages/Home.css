@@ -122,16 +122,7 @@
 
 .hero-visual {
     position: relative;
-    height: 580px;
-}
-
-.hero-emblem {
-    position: absolute;
-    top: 10px;
-    right: 0;
-    width: 440px;
-    height: 440px;
-    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.5));
+    height: 520px;
 }
 
 .hero-covers {
@@ -141,16 +132,16 @@
 
 .hero-cover {
     position: absolute;
-    width: 150px;
+    width: 200px;
     aspect-ratio: 234 / 360;
     object-fit: cover;
     border-radius: 6px;
     box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
 }
 
-.hero-cover.c0 { left: 16%; top: 300px; transform: rotate(-9deg); z-index: 3; }
-.hero-cover.c1 { left: 34%; top: 330px; transform: rotate(4deg); z-index: 2; }
-.hero-cover.c2 { left: 60%; top: 240px; transform: rotate(10deg); z-index: 1; }
+.hero-cover.c0 { left: 12%; top: 150px; transform: rotate(-9deg); z-index: 3; }
+.hero-cover.c1 { left: 38%; top: 110px; transform: rotate(4deg); z-index: 2; }
+.hero-cover.c2 { left: 62%; top: 170px; transform: rotate(10deg); z-index: 1; }
 
 .hero-tategaki {
     position: absolute;
@@ -170,21 +161,17 @@
     }
 
     .hero-visual {
-        height: 460px;
+        height: 360px;
     }
 
-    .hero-emblem {
-        width: 320px;
-        height: 320px;
-        right: 0;
-    }
 
     .hero-cover {
         width: 130px;
     }
 
-    .hero-cover.c0 { left: 6%; top: 200px; }
-    .hero-cover.c1 { left: 24%; top: 230px; }
+    .hero-cover.c0 { left: 14%; top: 60px; }
+    .hero-cover.c1 { left: 38%; top: 30px; }
+    .hero-cover.c2 { left: 62%; top: 80px; }
 }
 
 @media (max-width: 560px) {
@@ -197,20 +184,17 @@
     }
 
     .hero-visual {
-        height: 340px;
+        height: 260px;
     }
 
-    .hero-emblem {
-        width: 250px;
-        height: 250px;
-    }
 
     .hero-cover {
         width: 100px;
     }
 
-    .hero-cover.c0 { left: 14%; top: 150px; }
-    .hero-cover.c1 { left: 36%; top: 168px; }
+    .hero-cover.c0 { left: 8%; top: 40px; }
+    .hero-cover.c1 { left: 34%; top: 20px; }
+    .hero-cover.c2 { left: 60%; top: 56px; }
 
     .hero-tategaki {
         font-size: 1.1rem;

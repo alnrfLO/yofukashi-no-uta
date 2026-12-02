@@ -1,5 +1,4 @@
 import { Link, useLocation } from "react-router-dom"
-import Logo from './Logo'
 import './Navbar.css'
 
 const liens = [
@@ -16,7 +15,6 @@ function NavBar() {
     return (
         <div className="navbar">
             <Link to="/" className="brand" aria-label="Accueil du wiki">
-                <Logo size={30} className="brand-logo" />
                 <span className="brand-text">
                     Yofukashi no Uta
                     <small>よふかしのうた</small>

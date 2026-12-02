@@ -3,7 +3,6 @@ import { Link } from "react-router-dom"
 import NavBar from "../components/Navbar"
 import StarBackground from "../components/StarBackground"
 import Reveal from "../components/Reveal"
-import Logo from "../components/Logo"
 import { useTilt } from "../hooks/useTilt"
 import './Home.css'
 import { tomes } from '../data/tomes'
@@ -65,9 +64,8 @@ export default function Home() {
           </div>
 
           <div className="hero-visual" aria-hidden="true">
-            <Logo size={440} className="hero-emblem" />
             <div className="hero-covers">
-              {tomes.slice(0, 2).map((t, i) => (
+              {tomes.slice(0, 3).map((t, i) => (
                 <img key={t.numero} src={t.image} alt="" className={`hero-cover c${i}`} />
               ))}
             </div>
