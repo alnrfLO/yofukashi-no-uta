@@ -7,6 +7,7 @@ import Chronologie from "./pages/Chronologie"
 import Lieux from "./pages/Lieux"
 import LieuDetail from "./pages/LieuDetail"
 import Musiques from "./pages/Musiques"
+import Chat from "./components/Chat"
 
 function AnimatedRoutes() {
     const location = useLocation()
@@ -30,6 +31,7 @@ function App() {
     return (
         <BrowserRouter>
             <AnimatedRoutes />
+            <Chat />
         </BrowserRouter>
     )
 }
