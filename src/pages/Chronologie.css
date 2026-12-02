@@ -29,7 +29,7 @@
     border-radius: 50%;
     background: var(--bg-0);
     border: 2px solid var(--accent);
-    box-shadow: 0 0 12px rgba(79, 216, 196, 0.6);
+    box-shadow: 0 0 12px rgba(201, 166, 255, 0.6);
     display: flex;
     align-items: center;
     justify-content: center;

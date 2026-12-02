@@ -39,7 +39,7 @@
 }
 
 .musique-type.opening {
-    background: rgba(79, 216, 196, 0.2);
+    background: rgba(201, 166, 255, 0.2);
     color: var(--accent);
     border: 1px solid var(--accent-border);
 }

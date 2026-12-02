@@ -45,9 +45,17 @@ export default function Home() {
 
       <section className="hero">
         <div className="hero-inner">
-          <div className="hero-content">
-            <p className="hero-kicker">Wiki fan de Call of the Night</p>
-            <h1>Yofukashi<br />no Uta</h1>
+          <h1 className="sr-only">Yofukashi no Uta, le wiki fan de Call of the Night</h1>
+          <img
+            src="/images/banner.webp"
+            srcSet="/images/banner-1200.webp 1200w, /images/banner.webp 1672w"
+            sizes="(max-width: 1180px) 100vw, 1120px"
+            width={1672}
+            height={941}
+            alt="Yofukashi Wiki, Call of the Night fan wiki"
+            className="hero-banner"
+          />
+          <div className="hero-bas">
             <p className="subtitle">
               Les nuits de Kô et Nazuna, racontées en détail : personnages, vampires,
               tomes, arcs et lieux de l'œuvre de Kotoyama.
@@ -61,15 +69,6 @@ export default function Home() {
               <div><dt>Tomes</dt><dd>{tomes.length}</dd></div>
               <div><dt>Arcs</dt><dd>{arcs.length}</dd></div>
             </dl>
-          </div>
-
-          <div className="hero-visual" aria-hidden="true">
-            <div className="hero-covers">
-              {tomes.slice(0, 3).map((t, i) => (
-                <img key={t.numero} src={t.image} alt="" className={`hero-cover c${i}`} />
-              ))}
-            </div>
-            <span className="hero-tategaki">夜更かしの唄</span>
           </div>
         </div>
         <a href="#phares" className="scroll-cue" aria-label="Défiler vers le contenu">

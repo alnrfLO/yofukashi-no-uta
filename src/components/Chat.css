@@ -6,7 +6,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 12px 18px;
+    padding: 8px 16px 8px 8px;
     border: 1px solid var(--accent-border);
     border-radius: 999px;
     background: var(--bg-2);
@@ -25,8 +25,21 @@
     border-color: var(--accent);
 }
 
-.chat-bouton svg {
-    color: var(--gold);
+.chat-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.chat-avatar.grand {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--accent-border);
+}
+
+.chat-titre {
+    flex: 1;
 }
 
 .chat-panneau {
@@ -47,7 +60,7 @@
 
 .chat-entete {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
     padding: 16px 16px 12px 20px;

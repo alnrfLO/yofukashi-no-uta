@@ -77,13 +77,15 @@ function Chat() {
                 aria-expanded={ouvert}
                 aria-controls="chat-panneau"
             >
+                <img src="/images/icon-256.webp" alt="" width={24} height={24} className="chat-avatar" />
                 <span>{ouvert ? 'Fermer' : 'Demander à Nazuna'}</span>
             </button>
 
             {ouvert && (
                 <section id="chat-panneau" className="chat-panneau" aria-label="Assistant du wiki">
                     <header className="chat-entete">
-                        <div>
+                        <img src="/images/icon-256.webp" alt="" width={40} height={40} className="chat-avatar grand" />
+                        <div className="chat-titre">
                             <h2>Nazuna</h2>
                             <p>Assistante IA du wiki</p>
                         </div>

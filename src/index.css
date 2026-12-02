@@ -8,10 +8,10 @@
     --ink-dim: rgba(244, 239, 252, 0.76);
     --ink-faint: rgba(244, 239, 252, 0.52);
 
-    --accent: #4fd8c4;
-    --accent-strong: #2fbfa9;
-    --accent-soft: rgba(79, 216, 196, 0.12);
-    --accent-border: rgba(79, 216, 196, 0.32);
+    --accent: #c9a6ff;
+    --accent-strong: #a678ff;
+    --accent-soft: rgba(201, 166, 255, 0.14);
+    --accent-border: rgba(201, 166, 255, 0.34);
     --rose: #ff6fae;
     --gold: #fff1d6;
 
@@ -48,7 +48,7 @@ html::-webkit-scrollbar {
 
 body {
     background:
-        radial-gradient(900px 600px at 85% -10%, rgba(47, 227, 207, 0.16), transparent 60%),
+        radial-gradient(900px 600px at 85% -10%, rgba(150, 90, 255, 0.2), transparent 60%),
         radial-gradient(900px 700px at 0% 30%, rgba(255, 95, 168, 0.14), transparent 60%),
         linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-0) 100%);
     background-attachment: fixed;

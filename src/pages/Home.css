@@ -3,26 +3,15 @@
     min-height: 100vh;
     display: flex;
     align-items: center;
-    overflow: hidden;
-    padding: 110px 32px 80px;
+    padding: 96px 24px 80px;
     box-sizing: border-box;
 }
 
 .hero-inner {
-    position: relative;
-    z-index: 2;
     width: 100%;
-    max-width: 1200px;
+    max-width: 1120px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 48px;
-}
-
-.hero-content {
     animation: hero-text-in 0.9s ease both;
-    animation-delay: 0.1s;
 }
 
 @keyframes hero-text-in {
@@ -30,41 +19,52 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
-.hero-kicker {
-    margin: 0 0 12px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--accent);
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
-.hero-content h1 {
-    font-size: clamp(3rem, 7vw, 5.6rem);
-    font-weight: 800;
-    line-height: 0.98;
-    margin: 0 0 24px;
-    color: var(--ink);
+.hero-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--accent-border);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
 }
 
-.hero-content .subtitle {
-    font-size: 1.12rem;
-    line-height: 1.7;
-    max-width: 30em;
+.hero-bas {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) auto auto;
+    align-items: center;
+    gap: 32px;
+    margin-top: 32px;
+}
+
+.hero-bas .subtitle {
     margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 34em;
 }
 
 .hero-cta {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 32px;
 }
 
 .btn {
-    padding: 13px 24px;
+    padding: 13px 22px;
     border-radius: var(--radius-sm);
     font-size: 0.95rem;
     font-weight: 700;
     text-decoration: none;
+    white-space: nowrap;
     transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -74,12 +74,12 @@
 }
 
 .btn-primary:hover {
-    background: #7fe3d4;
+    background: #dcc4ff;
 }
 
 .btn-ghost {
     background: transparent;
-    border: 1px solid rgba(238, 241, 247, 0.22);
+    border: 1px solid rgba(244, 239, 252, 0.22);
     color: var(--ink);
 }
 
@@ -94,10 +94,8 @@
 
 .hero-stats {
     display: flex;
-    gap: 40px;
-    margin: 48px 0 0;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
+    gap: 28px;
+    margin: 0;
 }
 
 .hero-stats div {
@@ -114,90 +112,36 @@
 .hero-stats dd {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 2rem;
+    font-size: 1.8rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     color: var(--ink);
 }
 
-.hero-visual {
-    position: relative;
-    height: 520px;
-}
-
-.hero-covers {
-    position: absolute;
-    inset: 0;
-}
-
-.hero-cover {
-    position: absolute;
-    width: 200px;
-    aspect-ratio: 234 / 360;
-    object-fit: cover;
-    border-radius: 6px;
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
-}
-
-.hero-cover.c0 { left: 12%; top: 150px; transform: rotate(-9deg); z-index: 3; }
-.hero-cover.c1 { left: 38%; top: 110px; transform: rotate(4deg); z-index: 2; }
-.hero-cover.c2 { left: 62%; top: 170px; transform: rotate(10deg); z-index: 1; }
-
-.hero-tategaki {
-    position: absolute;
-    left: 0;
-    color: var(--rose);
-    top: 40px;
-    writing-mode: vertical-rl;
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    font-weight: 600;
-    letter-spacing: 0.35em;
-}
-
 @media (max-width: 960px) {
-    .hero-inner {
+    .hero-bas {
         grid-template-columns: 1fr;
+        gap: 24px;
     }
-
-    .hero-visual {
-        height: 360px;
-    }
-
-
-    .hero-cover {
-        width: 130px;
-    }
-
-    .hero-cover.c0 { left: 14%; top: 60px; }
-    .hero-cover.c1 { left: 38%; top: 30px; }
-    .hero-cover.c2 { left: 62%; top: 80px; }
 }
 
 @media (max-width: 560px) {
     .hero {
-        padding: 120px 20px 60px;
+        min-height: auto;
+        padding: 120px 16px 48px;
     }
 
-    .hero-stats {
-        gap: 28px;
+    .hero-banner {
+        border-radius: var(--radius-md);
     }
 
-    .hero-visual {
-        height: 260px;
+    .hero-cta .btn {
+        flex: 1;
+        text-align: center;
     }
 
-
-    .hero-cover {
-        width: 100px;
-    }
-
-    .hero-cover.c0 { left: 8%; top: 40px; }
-    .hero-cover.c1 { left: 34%; top: 20px; }
-    .hero-cover.c2 { left: 60%; top: 56px; }
-
-    .hero-tategaki {
-        font-size: 1.1rem;
+    .scroll-cue {
+        display: none;
     }
 }
 

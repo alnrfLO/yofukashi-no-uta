@@ -24,6 +24,14 @@
     text-decoration: none;
 }
 
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-border);
+    flex-shrink: 0;
+}
+
 .brand-text {
     display: flex;
     flex-direction: column;

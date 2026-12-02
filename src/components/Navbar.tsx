@@ -15,6 +15,7 @@ function NavBar() {
     return (
         <div className="navbar">
             <Link to="/" className="brand" aria-label="Accueil du wiki">
+                <img src="/images/icon-256.webp" alt="" width={36} height={36} className="brand-icon" />
                 <span className="brand-text">
                     Yofukashi no Uta
                     <small>よふかしのうた</small>
