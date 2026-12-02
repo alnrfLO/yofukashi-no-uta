@@ -95,7 +95,7 @@
 }
 
 .filter-group button.actif {
-    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    background: var(--accent);
     color: var(--bg-0);
 }
 

@@ -48,7 +48,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 45%, rgba(6, 4, 15, 0.92) 100%);
+    background: linear-gradient(180deg, transparent 45%, rgba(5, 7, 13, 0.92) 100%);
 }
 
 .lieu-media h2 {
@@ -93,7 +93,7 @@ a.membre-tag {
 }
 
 a.membre-tag:hover {
-    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    background: var(--accent);
     color: var(--bg-0);
     transform: translateY(-2px);
 }

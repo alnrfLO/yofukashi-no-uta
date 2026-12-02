@@ -36,19 +36,18 @@
     font-size: 0.7rem;
     font-weight: 800;
     letter-spacing: 0.06em;
-    text-transform: uppercase;
 }
 
 .musique-type.opening {
-    background: rgba(178, 141, 255, 0.2);
+    background: rgba(79, 216, 196, 0.2);
     color: var(--accent);
     border: 1px solid var(--accent-border);
 }
 
 .musique-type.ending {
-    background: rgba(255, 111, 156, 0.18);
+    background: rgba(228, 92, 143, 0.18);
     color: var(--rose);
-    border: 1px solid rgba(255, 111, 156, 0.4);
+    border: 1px solid rgba(228, 92, 143, 0.4);
 }
 
 .musique-saison {
@@ -100,7 +99,7 @@
 }
 
 .musique-play:hover {
-    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    background: var(--accent);
     color: var(--bg-0);
     transform: translateY(-2px);
 }

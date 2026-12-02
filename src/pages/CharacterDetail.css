@@ -98,7 +98,6 @@
 .stat-block .label {
     display: block;
     font-size: 0.72rem;
-    text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--ink-faint);
     margin-bottom: 4px;

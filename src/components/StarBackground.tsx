@@ -1,5 +1,5 @@
 import { useRef, useEffect } from 'react'
-const Tableau = ["#f3f0ff", "#b28dff", "#ff6f9c", "#f2c879"]
+const Tableau = ["#eef1f7", "#eef1f7", "#eef1f7", "#f3d58a", "#7fe3d4"]
 
 function StarBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)

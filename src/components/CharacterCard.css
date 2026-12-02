@@ -19,7 +19,7 @@
 .person-card:hover .person-card-media {
     transform: translateY(-6px);
     border-color: var(--accent-border);
-    box-shadow: 0 14px 32px rgba(155, 107, 255, 0.28);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
 }
 
 .person-card-media img {
@@ -46,15 +46,15 @@
 }
 
 .type-pill.humain {
-    background: rgba(178, 141, 255, 0.22);
+    background: rgba(79, 216, 196, 0.22);
     color: #e4d9ff;
-    border: 1px solid rgba(178, 141, 255, 0.4);
+    border: 1px solid rgba(79, 216, 196, 0.4);
 }
 
 .type-pill.vampire {
-    background: rgba(255, 111, 156, 0.2);
+    background: rgba(228, 92, 143, 0.2);
     color: #ffd3e0;
-    border: 1px solid rgba(255, 111, 156, 0.4);
+    border: 1px solid rgba(228, 92, 143, 0.4);
 }
 
 .unverified-pill {

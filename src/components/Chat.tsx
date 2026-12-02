@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Moon } from './Icons'
+import Logo from './Logo'
 import './Chat.css'
 
 interface Message {
@@ -72,7 +72,7 @@ function Chat() {
                 aria-expanded={ouvert}
                 aria-controls="chat-panneau"
             >
-                <Moon size={18} />
+                <Logo size={20} />
                 <span>{ouvert ? 'Fermer' : 'Demander à Nazuna'}</span>
             </button>
 

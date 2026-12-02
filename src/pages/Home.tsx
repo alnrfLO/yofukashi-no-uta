@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 import NavBar from "../components/Navbar"
 import StarBackground from "../components/StarBackground"
 import Reveal from "../components/Reveal"
+import Logo from "../components/Logo"
 import { Users, BookOpen, Clock, MapPin, Music } from "../components/Icons"
 import { useTilt } from "../hooks/useTilt"
 import './Home.css'
@@ -75,16 +76,33 @@ export default function Home() {
       <StarBackground />
 
       <section className="hero">
-        <div className="hero-content">
-          <span className="eyebrow">Wiki non-officiel</span>
-          <h1>Yofukashi no Uta</h1>
-          <p className="subtitle">
-            Call of the Night — l'encyclopédie de l'univers de Kotoyama : personnages, vampires,
-            tomes, arcs narratifs et lieux qui rythment les nuits de Kô et Nazuna.
-          </p>
-          <div className="hero-cta">
-            <Link to="/personnages" className="btn btn-primary">Découvrir les personnages</Link>
-            <Link to="/tomes" className="btn btn-ghost">Explorer les tomes</Link>
+        <div className="hero-inner">
+          <div className="hero-content">
+            <p className="hero-kicker">Wiki fan de Call of the Night</p>
+            <h1>Yofukashi<br />no Uta</h1>
+            <p className="subtitle">
+              Les nuits de Kô et Nazuna, racontées en détail : personnages, vampires,
+              tomes, arcs et lieux de l'œuvre de Kotoyama.
+            </p>
+            <div className="hero-cta">
+              <Link to="/personnages" className="btn btn-primary">Voir les personnages</Link>
+              <Link to="/tomes" className="btn btn-ghost">Parcourir les tomes</Link>
+            </div>
+            <dl className="hero-stats">
+              <div><dt>Personnages</dt><dd>{characters.length + vampires.length}</dd></div>
+              <div><dt>Tomes</dt><dd>{tomes.length}</dd></div>
+              <div><dt>Arcs</dt><dd>{arcs.length}</dd></div>
+            </dl>
+          </div>
+
+          <div className="hero-visual" aria-hidden="true">
+            <Logo size={420} className="hero-moon" />
+            <div className="hero-covers">
+              {tomes.slice(0, 3).map((t, i) => (
+                <img key={t.numero} src={t.image} alt="" className={`hero-cover c${i}`} />
+              ))}
+            </div>
+            <span className="hero-tategaki">夜更かしの唄</span>
           </div>
         </div>
         <a href="#phares" className="scroll-cue" aria-label="Défiler vers le contenu">
