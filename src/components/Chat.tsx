@@ -28,7 +28,12 @@ function Chat() {
     }, [messages, loading])
 
     useEffect(() => {
-        if (ouvert) champRef.current?.focus()
+        if (!ouvert) return
+        // Pas de focus auto sur mobile : sinon le clavier s'ouvre direct
+        if (window.matchMedia('(min-width: 601px)').matches) champRef.current?.focus()
+        const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOuvert(false)
+        window.addEventListener('keydown', onKey)
+        return () => window.removeEventListener('keydown', onKey)
     }, [ouvert])
 
     async function envoyer(texte: string) {
@@ -68,6 +73,7 @@ function Chat() {
             <button
                 type="button"
                 className={`chat-bouton ${ouvert ? 'actif' : ''}`}
+                aria-label={ouvert ? "Fermer l'assistante" : 'Demander à Nazuna'}
                 onClick={() => setOuvert(!ouvert)}
                 aria-expanded={ouvert}
                 aria-controls="chat-panneau"
@@ -79,8 +85,20 @@ function Chat() {
             {ouvert && (
                 <section id="chat-panneau" className="chat-panneau" aria-label="Assistant du wiki">
                     <header className="chat-entete">
-                        <h2>Nazuna</h2>
-                        <p>Assistante IA du wiki</p>
+                        <div>
+                            <h2>Nazuna</h2>
+                            <p>Assistante IA du wiki</p>
+                        </div>
+                        <button
+                            type="button"
+                            className="chat-fermer"
+                            onClick={() => setOuvert(false)}
+                            aria-label="Fermer l'assistante"
+                        >
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                                <path d="M6 6l12 12M18 6L6 18" />
+                            </svg>
+                        </button>
                     </header>
 
                     <div className="chat-messages" aria-live="polite">

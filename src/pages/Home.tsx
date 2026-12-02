@@ -4,48 +4,17 @@ import NavBar from "../components/Navbar"
 import StarBackground from "../components/StarBackground"
 import Reveal from "../components/Reveal"
 import Logo from "../components/Logo"
-import { Users, BookOpen, Clock, MapPin, Music } from "../components/Icons"
 import { useTilt } from "../hooks/useTilt"
 import './Home.css'
 import { tomes } from '../data/tomes'
 import { characters, vampires } from '../data/characters'
 import { arcs } from '../data/arcs'
-import { lieux } from '../data/lieux'
-import { musiques } from '../data/musiques'
-
-const sections = [
-    { to: "/personnages", titre: "Personnages", desc: "Humains et vampires de l'histoire", Icon: Users, total: characters.length + vampires.length },
-    { to: "/tomes", titre: "Tomes", desc: "Les volumes du manga", Icon: BookOpen, total: tomes.length },
-    { to: "/chronologie", titre: "Chronologie", desc: "Les grands arcs narratifs", Icon: Clock, total: arcs.length },
-    { to: "/lieux", titre: "Lieux", desc: "Les décors clés de l'histoire", Icon: MapPin, total: lieux.length },
-    { to: "/musiques", titre: "Musiques", desc: "Openings & endings de l'anime", Icon: Music, total: musiques.length },
-]
 
 const toutLesPersonnages = [...characters, ...vampires]
 const idsPhares = ['nazuna-nanakusa', 'kou-yamori', 'kiku-hoshimi', 'anko-uguisu', 'mahiru-seki', 'akira-asai', 'midori-kohakobe']
 const personnagesPhares = idsPhares
   .map((id) => toutLesPersonnages.find((p) => p.id === id))
   .filter((p): p is (typeof toutLesPersonnages)[number] => Boolean(p))
-
-function SectionCard({ s }: { s: (typeof sections)[number] }) {
-  const tilt = useTilt<HTMLAnchorElement>(6)
-  return (
-    <Link
-      to={s.to}
-      className="section-card"
-      ref={tilt.ref}
-      onMouseMove={tilt.onMouseMove}
-      onMouseLeave={tilt.onMouseLeave}
-    >
-      <div className="section-card-top">
-        <span className="icon-badge"><s.Icon size={20} /></span>
-        <span className="section-card-total">{s.total}</span>
-      </div>
-      <h3>{s.titre}</h3>
-      <p>{s.desc}</p>
-    </Link>
-  )
-}
 
 function PhareItem({ p }: { p: (typeof toutLesPersonnages)[number] }) {
   const tilt = useTilt<HTMLSpanElement>(14)
@@ -159,13 +128,6 @@ export default function Home() {
           </div>
         </Reveal>
 
-        <div className="sections-nav">
-          {sections.map((s, i) => (
-            <Reveal key={s.to} delay={i * 70}>
-              <SectionCard s={s} />
-            </Reveal>
-          ))}
-        </div>
       </div>
     </div>
   )
