@@ -45,8 +45,13 @@ function Chat() {
         setErreur(null)
         setLoading(true)
 
+        // Si le serveur ne répond pas en 30 s, on arrête d'attendre
+        const controle = new AbortController()
+        const minuteur = setTimeout(() => controle.abort(), 30000)
+
         try {
             const res = await fetch('/api/chat', {
+                signal: controle.signal,
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 // On n'envoie pas le message d'accueil : la conversation commence par l'utilisateur
@@ -56,8 +61,13 @@ function Chat() {
             if (!res.ok || !data.answer) throw new Error(data.error ?? 'Réponse vide')
             setMessages([...historique, { role: 'model', text: data.answer }])
         } catch (err) {
-            setErreur(err instanceof Error ? err.message : 'Erreur inconnue')
+            if (err instanceof DOMException && err.name === 'AbortError') {
+                setErreur('Nazuna met trop de temps à répondre, réessaie')
+            } else {
+                setErreur(err instanceof Error ? err.message : 'Erreur inconnue')
+            }
         } finally {
+            clearTimeout(minuteur)
             setLoading(false)
         }
     }
